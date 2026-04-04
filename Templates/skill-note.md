@@ -8,9 +8,9 @@ tags: [skill/{{tag}}, role/{{category}}]
 ---
 
 ## Evidence
-- Company/project where used:
-- Specific accomplishment (XYZ bullet ready):
-- Years of active use:
+- **Company/project where used:**
+- **Specific accomplishment (XYZ bullet ready):**
+- **Years of active use:**
 
 ## JD keywords this covers
 (list exact strings from job descriptions this skill surfaces)
