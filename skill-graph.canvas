@@ -1,0 +1,45 @@
+{
+  "nodes": [
+    {
+      "id": "role-backend",
+      "type": "text",
+      "text": "## BACKEND",
+      "x": -400,
+      "y": -200,
+      "width": 280,
+      "height": 60,
+      "color": "1"
+    },
+    {
+      "id": "role-frontend",
+      "type": "text",
+      "text": "## FRONTEND",
+      "x": 0,
+      "y": -200,
+      "width": 280,
+      "height": 60,
+      "color": "4"
+    },
+    {
+      "id": "role-fullstack",
+      "type": "text",
+      "text": "## FULLSTACK",
+      "x": 400,
+      "y": -200,
+      "width": 280,
+      "height": 60,
+      "color": "2"
+    },
+    {
+      "id": "role-swe",
+      "type": "text",
+      "text": "## SWE",
+      "x": 800,
+      "y": -200,
+      "width": 280,
+      "height": 60,
+      "color": "6"
+    }
+  ],
+  "edges": []
+}
