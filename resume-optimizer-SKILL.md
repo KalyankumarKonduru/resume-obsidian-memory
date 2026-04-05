@@ -171,12 +171,51 @@ Polaris — Kubernetes Autoscaler  ·  Go, gRPC, kubebuilder, Next.js  ·  githu
 
 ## JD Keyword Matching — How to Do It Right
 
-1. Extract every required/preferred skill from the JD as a flat list
-2. Cross-reference against resume — mark each as: present / missing / partially present
-3. For missing critical keywords: check if the experience exists but isn't named (e.g., OAuth
+### Step 1 — Extract keywords sentence by sentence
+
+Process each sentence individually before consolidating. For every sentence:
+
+1. Identify the **extraction unit** — phrase or clause, never word-by-word
+2. Apply these signal rules:
+
+| Signal | Rule |
+|--------|------|
+| `"like X or Y"` | X and Y are the keywords — the category before "like" is secondary |
+| Named tool/language/framework | Always extract — highest ATS weight |
+| Action verbs in context (`designing, developing, launching`) | Extract the **competency noun**, not the verb itself (e.g., "API design", "API development") |
+| "well tested", "extensible", "at scale" | Translate to ATS nouns: `unit testing`, `test coverage`, `code quality`, `scalable systems` |
+| Threshold qualifiers (`1.5+ years`, `Bachelor's degree`) | Do NOT extract — not keywords |
+| Soft skills (`communication`, `ownership`) | Extract only if space allows — lowest priority |
+
+3. Write down every extracted keyword **immediately** in a running list before moving to the next sentence
+
+### Step 2 — Consolidate without dropping
+
+**The rule: every keyword extracted in Step 1 must appear in the final list.**
+
+Before finalizing the keyword list, audit it:
+- Compare the per-sentence extraction log against the final list
+- Flag any keyword that was extracted but not carried forward
+- Either include it or explicitly justify why it was dropped (e.g., subsumed by a broader term)
+
+**Never silently drop a keyword during consolidation.** If a keyword was real enough to extract, it's real enough to track.
+
+### Step 3 — Rank by weight
+
+| Rank | What |
+|------|------|
+| 1 | Named tools, languages, frameworks (React, Python, Kotlin) |
+| 2 | Core deliverables and domain competencies (API design, frontend development, backend development) |
+| 3 | Technical competencies and practices (system design, code review, unit testing, debugging, large-scale codebase) |
+| 4 | Soft skills (cross-functional collaboration, communication) |
+
+### Step 4 — Cross-reference against resume
+
+5. Cross-reference the ranked list against the resume — mark each as: present / missing / partially present
+6. For missing critical keywords: check if the experience exists but isn't named (e.g., OAuth
    work that wasn't called OAuth 2.0 explicitly)
-4. Reframe existing bullets to surface missing terms without fabricating
-5. Add genuinely missing terms only to Skills section if they can be defended
+7. Reframe existing bullets to surface missing terms without fabricating
+8. Add genuinely missing terms only to Skills section if they can be defended
 
 **ATS threshold:** Target 95%+ match on required skills, 95%+ on preferred.
 
@@ -219,6 +258,8 @@ that contradicts the company's known size. When uncertain, underestimate.
 - ❌ Verb repetition — 3 consecutive bullets starting with "Wrote"
 - ❌ Generic verbs: "Helped", "Assisted", "Supported", "Worked on"
 - ❌ Consulting role listed without the client ("Accenture" alone signals commodity work)
+- ❌ Em-dashes (—) inside bullet text — replace with a single dash (-) instead.
+  ATS parsers handle em-dashes inconsistently; single dashes are universal.
 
 ### ATS Killer Moves
 - ❌ Missing GitHub link in header for engineering roles
@@ -254,6 +295,7 @@ that contradicts the company's known size. When uncertain, underestimate.
 [ ] No verb appears more than twice total across the resume
 [ ] Zero passive voice instances
 [ ] Zero buzzwords from the kill list
+[ ] Zero em-dashes (—) inside bullet text — use single dashes (-) instead
 [ ] Average bullet length 22–28 words
 [ ] No bullet over 35 words
 [ ] GitHub link in header
@@ -262,3 +304,74 @@ that contradicts the company's known size. When uncertain, underestimate.
 [ ] JD keyword match estimated at 85%+ on required skills
 [ ] Projects section present if experience has tech gaps
 ```
+
+---
+
+## JD Pattern Recognition — Lessons From Live Sessions
+
+These are recurring signals discovered during real JD processing. Check each one before
+filing a gap note — many "gaps" are just undocumented experience.
+
+### 1. Probe Before Filing a Gap
+
+When a skill is missing from the vault but plausible given the candidate's context,
+**always ask first** before creating a gap note. Confirmed real skills from one session:
+
+| JD Term | What to Ask |
+|---|---|
+| Jira / Confluence | "Did you use Jira for tickets and Confluence for docs at any role?" — yes at any enterprise/Accenture engagement means confirmed |
+| AWS API Gateway | "Did your AWS deployments route through API Gateway?" — yes if microservices ran on AWS at scale |
+| Agile / Scrum | "Did you work in sprints?" — yes at any Accenture or enterprise role means confirmed |
+| Node.js | "Did you build any MERN-style or Express backends?" — easy to miss in backend-dominant profiles |
+| Redux | "Did you use Redux or Context API for React state?" — probe whenever React 16+ is confirmed |
+| CSS Preprocessors / Grid | "Did you write SASS/LESS or use CSS Grid?" — treat as confirmed whenever the candidate built React UIs with layout work |
+| TypeScript vs JavaScript | **Never probe** — React code is written in either TypeScript or JavaScript. Candidate has both. Use TypeScript when JD requires it, JavaScript otherwise. Both are confirmed. |
+
+### 2. CSS Is a Family — Don't Atomize It
+
+When a JD lists `CSS3`, `CSS Preprocessors`, and `Grid Layout` as separate line items,
+treat them as **one skill cluster**. If the candidate has React frontend experience with
+responsive UI work, all three are defensible. Do not create three separate gap notes.
+Add all to the `react-nextjs.md` tags and surface them together in the Skills section.
+
+### 3. BDD = Strong TDD Reframe
+
+When a JD says "Experience with TDD":
+- Cucumber BDD + CI gate that blocks merges = test-first discipline at the acceptance level
+- Surface this in a bullet with the phrase "test-first development" explicitly
+- Do NOT call it TDD verbatim unless the candidate practiced red-green-refactor on unit tests
+
+### 4. "Regulated Financial Organizations" = Domain Bonus
+
+When this phrase (or "financial services," "banking," "fintech") appears as a bonus signal,
+the candidate's fintech/financial services experience (`Skills/domains/fintech.md`) is a
+direct match. Always surface this explicitly in the Skills section and use the fintech
+domain context in at least one bullet.
+
+### 5. Consulting Roles Hide Tools
+
+Accenture and similar consulting firms use the **full enterprise toolchain** — Jira,
+Confluence, ITSM, Agile ceremonies — but engineers often don't list these because they're
+ambient. Before filing any of the following as gaps, ask the candidate directly:
+
+- Jira / Confluence / ServiceNow
+- Agile / Scrum / SAFe
+- AWS API Gateway / Azure API Management
+- Any cloud-native tooling adjacent to what's listed in their tech stack
+
+### 6. MERN Stack Is Often Split Across Roles
+
+Candidates with backend-primary profiles sometimes built MERN-style work in earlier
+(associate-level) roles that isn't in the current vault. When a JD wants Node.js and
+the candidate has React experience, always probe:
+> "Did you build a Node.js or Express backend at any point — even in an earlier role?"
+This surfaces Node.js + Redux + Express combinations that change the ATS score significantly.
+
+### 7. Match Rate Reality Check for FE-Heavy JDs
+
+When a JD targets "8+ years Frontend" and the candidate is primarily backend:
+- Strict match will start at ~40% — do not panic, probe first
+- After confirming undocumented tools, realistic match lands at 70–90%
+- True hard gaps (Redux, MobX, Jest, Jenkins) are the ceiling — flag those honestly
+- The backend depth (microservices, distributed systems, OAuth) is a genuine differentiator
+  for FE roles that integrate with backend systems — surface it explicitly

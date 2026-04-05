@@ -14,7 +14,7 @@ Accenture — Associate Software Engineer (combined period: May 2019 – Dec 202
 The Feb 2021 – Dec 2021 period was the same role at the same level.
 
 ## Tech Stack Used
-Python, Flask, REST APIs, SQL, shell scripting, Linux, Git
+Python, Flask, Node.js, Express, React, Redux, REST APIs, SQL, shell scripting, Linux, Git
 
 ## XYZ Bullets (ready for resume)
 - _Bullets stored in latest DOCX resume — pull during generation_

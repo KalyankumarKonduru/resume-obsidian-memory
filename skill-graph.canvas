@@ -1,296 +1,57 @@
 {
-  "nodes": [
-    {
-      "id": "role-backend",
-      "type": "text",
-      "text": "## BACKEND",
-      "x": -400,
-      "y": -200,
-      "width": 280,
-      "height": 60,
-      "color": "1"
-    },
-    {
-      "id": "role-frontend",
-      "type": "text",
-      "text": "## FRONTEND",
-      "x": 0,
-      "y": -200,
-      "width": 280,
-      "height": 60,
-      "color": "4"
-    },
-    {
-      "id": "role-fullstack",
-      "type": "text",
-      "text": "## FULLSTACK",
-      "x": 400,
-      "y": -200,
-      "width": 280,
-      "height": 60,
-      "color": "2"
-    },
-    {
-      "id": "role-swe",
-      "type": "text",
-      "text": "## SWE",
-      "x": 800,
-      "y": -200,
-      "width": 280,
-      "height": 60,
-      "color": "6"
-    },
-    {
-      "id": "role-infrastructure",
-      "type": "text",
-      "text": "## INFRASTRUCTURE",
-      "x": -400,
-      "y": 400,
-      "width": 280,
-      "height": 60,
-      "color": "3"
-    },
-    {
-      "id": "role-testing",
-      "type": "text",
-      "text": "## TESTING",
-      "x": 0,
-      "y": 400,
-      "width": 280,
-      "height": 60,
-      "color": "5"
-    },
-    {
-      "id": "role-domains",
-      "type": "text",
-      "text": "## DOMAINS",
-      "x": 400,
-      "y": 400,
-      "width": 280,
-      "height": 60,
-      "color": "0"
-    },
-    {
-      "id": "skill-python",
-      "type": "file",
-      "file": "Skills/backend/python.md",
-      "x": -620,
-      "y": -80,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-java",
-      "type": "file",
-      "file": "Skills/backend/java.md",
-      "x": -400,
-      "y": -80,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-rest-apis",
-      "type": "file",
-      "file": "Skills/backend/rest-apis.md",
-      "x": -180,
-      "y": -80,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-iam",
-      "type": "file",
-      "file": "Skills/backend/iam.md",
-      "x": -620,
-      "y": 40,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-database",
-      "type": "file",
-      "file": "Skills/backend/database.md",
-      "x": -400,
-      "y": 40,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-multithreading",
-      "type": "file",
-      "file": "Skills/backend/multithreading.md",
-      "x": -180,
-      "y": 40,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-shell",
-      "type": "file",
-      "file": "Skills/backend/shell-scripting.md",
-      "x": -620,
-      "y": 160,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-react",
-      "type": "file",
-      "file": "Skills/frontend/react-nextjs.md",
-      "x": 0,
-      "y": -80,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-fullstack",
-      "type": "file",
-      "file": "Skills/full-stack/fullstack.md",
-      "x": 400,
-      "y": -80,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-distributed",
-      "type": "file",
-      "file": "Skills/SWE-General/distributed-systems.md",
-      "x": 800,
-      "y": -80,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-git",
-      "type": "file",
-      "file": "Skills/SWE-General/git.md",
-      "x": 1020,
-      "y": -80,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-aws",
-      "type": "file",
-      "file": "Skills/infrastructure/aws.md",
-      "x": -620,
-      "y": 520,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-azure",
-      "type": "file",
-      "file": "Skills/infrastructure/azure.md",
-      "x": -400,
-      "y": 520,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-docker",
-      "type": "file",
-      "file": "Skills/infrastructure/docker.md",
-      "x": -180,
-      "y": 520,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-k8s",
-      "type": "file",
-      "file": "Skills/infrastructure/kubernetes.md",
-      "x": -620,
-      "y": 640,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-terraform",
-      "type": "file",
-      "file": "Skills/infrastructure/terraform.md",
-      "x": -400,
-      "y": 640,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-cicd",
-      "type": "file",
-      "file": "Skills/infrastructure/cicd.md",
-      "x": -180,
-      "y": 640,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-cucumber",
-      "type": "file",
-      "file": "Skills/testing/cucumber.md",
-      "x": -20,
-      "y": 520,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-gatling",
-      "type": "file",
-      "file": "Skills/testing/gatling.md",
-      "x": 200,
-      "y": 520,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-uat",
-      "type": "file",
-      "file": "Skills/testing/uat.md",
-      "x": -20,
-      "y": 640,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-healthcare",
-      "type": "file",
-      "file": "Skills/domains/healthcare.md",
-      "x": 400,
-      "y": 520,
-      "width": 200,
-      "height": 80
-    },
-    {
-      "id": "skill-fintech",
-      "type": "file",
-      "file": "Skills/domains/fintech.md",
-      "x": 620,
-      "y": 520,
-      "width": 200,
-      "height": 80
-    }
-  ],
-  "edges": [
-    { "id": "e-python", "fromNode": "role-backend", "toNode": "skill-python" },
-    { "id": "e-java", "fromNode": "role-backend", "toNode": "skill-java" },
-    { "id": "e-rest", "fromNode": "role-backend", "toNode": "skill-rest-apis" },
-    { "id": "e-iam", "fromNode": "role-backend", "toNode": "skill-iam" },
-    { "id": "e-db", "fromNode": "role-backend", "toNode": "skill-database" },
-    { "id": "e-mt", "fromNode": "role-backend", "toNode": "skill-multithreading" },
-    { "id": "e-shell", "fromNode": "role-backend", "toNode": "skill-shell" },
-    { "id": "e-react", "fromNode": "role-frontend", "toNode": "skill-react" },
-    { "id": "e-fs", "fromNode": "role-fullstack", "toNode": "skill-fullstack" },
-    { "id": "e-dist", "fromNode": "role-swe", "toNode": "skill-distributed" },
-    { "id": "e-git", "fromNode": "role-swe", "toNode": "skill-git" },
-    { "id": "e-aws", "fromNode": "role-infrastructure", "toNode": "skill-aws" },
-    { "id": "e-azure", "fromNode": "role-infrastructure", "toNode": "skill-azure" },
-    { "id": "e-docker", "fromNode": "role-infrastructure", "toNode": "skill-docker" },
-    { "id": "e-k8s", "fromNode": "role-infrastructure", "toNode": "skill-k8s" },
-    { "id": "e-tf", "fromNode": "role-infrastructure", "toNode": "skill-terraform" },
-    { "id": "e-cicd", "fromNode": "role-infrastructure", "toNode": "skill-cicd" },
-    { "id": "e-cuke", "fromNode": "role-testing", "toNode": "skill-cucumber" },
-    { "id": "e-gatling", "fromNode": "role-testing", "toNode": "skill-gatling" },
-    { "id": "e-uat", "fromNode": "role-testing", "toNode": "skill-uat" },
-    { "id": "e-health", "fromNode": "role-domains", "toNode": "skill-healthcare" },
-    { "id": "e-fin", "fromNode": "role-domains", "toNode": "skill-fintech" }
-  ]
+	"nodes":[
+		{"id":"role-backend","type":"text","text":"## BACKEND","x":-400,"y":-200,"width":280,"height":60,"color":"1"},
+		{"id":"role-frontend","type":"text","text":"## FRONTEND","x":0,"y":-200,"width":280,"height":60,"color":"4"},
+		{"id":"role-fullstack","type":"text","text":"## FULLSTACK","x":400,"y":-200,"width":280,"height":60,"color":"2"},
+		{"id":"role-swe","type":"text","text":"## SWE","x":800,"y":-200,"width":280,"height":60,"color":"6"},
+		{"id":"role-infrastructure","type":"text","text":"## INFRASTRUCTURE","x":-400,"y":400,"width":280,"height":60,"color":"3"},
+		{"id":"role-testing","type":"text","text":"## TESTING","x":0,"y":400,"width":280,"height":60,"color":"5"},
+		{"id":"role-domains","type":"text","text":"## DOMAINS","x":400,"y":400,"width":280,"height":60,"color":"0"},
+		{"id":"skill-python","type":"file","file":"Skills/backend/python.md","x":-620,"y":-80,"width":200,"height":80},
+		{"id":"skill-java","type":"file","file":"Skills/backend/java.md","x":-400,"y":-80,"width":200,"height":80},
+		{"id":"skill-rest-apis","type":"file","file":"Skills/backend/rest-apis.md","x":-180,"y":-80,"width":200,"height":80},
+		{"id":"skill-iam","type":"file","file":"Skills/backend/iam.md","x":-620,"y":40,"width":200,"height":80},
+		{"id":"skill-database","type":"file","file":"Skills/backend/database.md","x":-400,"y":40,"width":200,"height":80},
+		{"id":"skill-multithreading","type":"file","file":"Skills/backend/multithreading.md","x":-180,"y":40,"width":200,"height":80},
+		{"id":"skill-shell","type":"file","file":"Skills/backend/shell-scripting.md","x":-620,"y":160,"width":200,"height":80},
+		{"id":"skill-react","type":"file","file":"Skills/frontend/react-nextjs.md","x":0,"y":-80,"width":200,"height":80},
+		{"id":"skill-fullstack","type":"file","file":"Skills/full-stack/fullstack.md","x":400,"y":-80,"width":200,"height":80},
+		{"id":"skill-distributed","type":"file","file":"Skills/SWE-General/distributed-systems.md","x":800,"y":-80,"width":200,"height":80},
+		{"id":"skill-git","type":"file","file":"Skills/SWE-General/git.md","x":1020,"y":-80,"width":200,"height":80},
+		{"id":"skill-aws","type":"file","file":"Skills/infrastructure/aws.md","x":-620,"y":520,"width":200,"height":80},
+		{"id":"skill-azure","type":"file","file":"Skills/infrastructure/azure.md","x":-400,"y":520,"width":200,"height":80},
+		{"id":"skill-docker","type":"file","file":"Skills/infrastructure/docker.md","x":-180,"y":520,"width":200,"height":80},
+		{"id":"skill-k8s","type":"file","file":"Skills/infrastructure/kubernetes.md","x":-620,"y":640,"width":200,"height":80},
+		{"id":"skill-terraform","type":"file","file":"Skills/infrastructure/terraform.md","x":-400,"y":640,"width":200,"height":80},
+		{"id":"skill-cicd","type":"file","file":"Skills/infrastructure/cicd.md","x":-180,"y":640,"width":200,"height":80},
+		{"id":"skill-cucumber","type":"file","file":"Skills/testing/cucumber.md","x":-20,"y":520,"width":200,"height":80},
+		{"id":"skill-gatling","type":"file","file":"Skills/testing/gatling.md","x":200,"y":520,"width":200,"height":80},
+		{"id":"skill-uat","type":"file","file":"Skills/testing/uat.md","x":-20,"y":640,"width":200,"height":80},
+		{"id":"skill-healthcare","type":"file","file":"Skills/domains/healthcare.md","x":400,"y":520,"width":200,"height":80},
+		{"id":"skill-fintech","type":"file","file":"Skills/domains/fintech.md","x":620,"y":520,"width":200,"height":80}
+	],
+	"edges":[
+		{"id":"e-python","fromNode":"role-backend","toNode":"skill-python","fromSide":"bottom","toSide":"top"},
+		{"id":"e-java","fromNode":"role-backend","toNode":"skill-java","fromSide":"bottom","toSide":"top"},
+		{"id":"e-rest","fromNode":"role-backend","toNode":"skill-rest-apis","fromSide":"bottom","toSide":"top"},
+		{"id":"e-iam","fromNode":"role-backend","toNode":"skill-iam","fromSide":"bottom","toSide":"top"},
+		{"id":"e-db","fromNode":"role-backend","toNode":"skill-database","fromSide":"bottom","toSide":"top"},
+		{"id":"e-mt","fromNode":"role-backend","toNode":"skill-multithreading","fromSide":"bottom","toSide":"top"},
+		{"id":"e-shell","fromNode":"role-backend","toNode":"skill-shell","fromSide":"bottom","toSide":"top"},
+		{"id":"e-react","fromNode":"role-frontend","toNode":"skill-react","fromSide":"bottom","toSide":"top"},
+		{"id":"e-fs","fromNode":"role-fullstack","toNode":"skill-fullstack","fromSide":"bottom","toSide":"top"},
+		{"id":"e-dist","fromNode":"role-swe","toNode":"skill-distributed","fromSide":"bottom","toSide":"top"},
+		{"id":"e-git","fromNode":"role-swe","toNode":"skill-git","fromSide":"bottom","toSide":"top"},
+		{"id":"e-aws","fromNode":"role-infrastructure","toNode":"skill-aws","fromSide":"bottom","toSide":"top"},
+		{"id":"e-azure","fromNode":"role-infrastructure","toNode":"skill-azure","fromSide":"bottom","toSide":"top"},
+		{"id":"e-docker","fromNode":"role-infrastructure","toNode":"skill-docker","fromSide":"bottom","toSide":"top"},
+		{"id":"e-k8s","fromNode":"role-infrastructure","toNode":"skill-k8s","fromSide":"bottom","toSide":"top"},
+		{"id":"e-tf","fromNode":"role-infrastructure","toNode":"skill-terraform","fromSide":"bottom","toSide":"top"},
+		{"id":"e-cicd","fromNode":"role-infrastructure","toNode":"skill-cicd","fromSide":"bottom","toSide":"top"},
+		{"id":"e-cuke","fromNode":"role-testing","toNode":"skill-cucumber","fromSide":"bottom","toSide":"top"},
+		{"id":"e-gatling","fromNode":"role-testing","toNode":"skill-gatling","fromSide":"bottom","toSide":"top"},
+		{"id":"e-uat","fromNode":"role-testing","toNode":"skill-uat","fromSide":"bottom","toSide":"top"},
+		{"id":"e-health","fromNode":"role-domains","toNode":"skill-healthcare","fromSide":"bottom","toSide":"top"},
+		{"id":"e-fin","fromNode":"role-domains","toNode":"skill-fintech","fromSide":"bottom","toSide":"top"}
+	]
 }

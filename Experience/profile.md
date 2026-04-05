@@ -3,6 +3,7 @@ name: "Kalyankumar Konduru"
 email: "kkalyankumar.dev@gmail.com"
 phone: "510-948-7177"
 linkedin: "linkedin.com/in/kalyankumarraju"
+github: "github.com/KalyankumarKonduru"
 location: "Fort Wayne, Indiana"
 years_experience: "5+"
 tags: [profile/contact]
