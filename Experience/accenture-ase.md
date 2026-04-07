@@ -2,15 +2,15 @@
 company: "Accenture"
 role: "Associate Software Engineer"
 location: "Chennai, India"
-dates: "May 2019 – December 2021"
+dates: "May 2019 – December 2020"
 domain: "Healthcare / Data"
 tags: [experience/accenture-ase, domain/healthcare]
 ---
 
 ## Company Context
-Accenture — Associate Software Engineer (combined period: May 2019 – Dec 2021)
+Accenture — Associate Software Engineer (combined period: May 2019 – Dec 2020)
 
-**Note:** Resume should show May 2019 – Dec 2021 as combined ASE dates.
+**Note:** Resume should show May 2019 – Dec 2020 as combined ASE dates.
 The Feb 2021 – Dec 2021 period was the same role at the same level.
 
 ## Tech Stack Used

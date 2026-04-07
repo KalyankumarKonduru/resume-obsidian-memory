@@ -2,8 +2,8 @@
 company: "Accenture"
 role: "Software Engineer"
 location: "Bangalore, India"
-dates: "January 2022 – December 2023"
-client: "Healthcare client (Fresenius Medical Care scale — $20B revenue, 350K patients, 40 countries)"
+dates: "February 2021 – December 2023"
+client: "Healthcare client (Fresenius Medical Care)"
 domain: "Healthcare / Data"
 tags: [experience/accenture-se, domain/healthcare, domain/fintech]
 ---

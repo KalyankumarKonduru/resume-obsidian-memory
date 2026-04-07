@@ -1,10 +1,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const VAULT = process.env.OBSIDIAN_VAULT_PATH || path.join(__dirname, '..');
-const CANVAS_PATH = path.join(VAULT, 'skill-graph.canvas');
+const VAULT = process.env.OBSIDIAN_VAULT_PATH;
+if (!VAULT) { console.error("Set OBSIDIAN_VAULT_PATH env var"); process.exit(1); }
 
-// Role categories, canvas colors, and layout positions
+const CANVAS_PATH = path.join(VAULT, 'skill-graph.canvas');
+const INDEX_PATH  = path.join(VAULT, 'skill-index.json');
+
 const ROLES = {
   'backend':        { color: '1', x: -400, y: -200 },
   'frontend':       { color: '4', x: 0,    y: -200 },
@@ -15,111 +17,98 @@ const ROLES = {
   'domains':        { color: '0', x: 400,  y: 400  }
 };
 
-// Map directory names to role categories
-const DIR_TO_ROLE = {
-  'backend': 'backend',
-  'frontend': 'frontend',
-  'full-stack': 'fullstack',
-  'SWE-General': 'swe',
-  'infrastructure': 'infrastructure',
-  'testing': 'testing',
-  'domains': 'domains'
-};
-
-function buildCanvas() {
-  const nodes = [];
-  const edges = [];
-  let nodeId = 0;
-
-  // Create role header nodes
-  const roleNodes = {};
-  for (const [role, cfg] of Object.entries(ROLES)) {
-    const id = `role-${role}`;
-    roleNodes[role] = id;
-    nodes.push({
-      id,
-      type: 'text',
-      text: `## ${role.toUpperCase()}`,
-      x: cfg.x,
-      y: cfg.y,
-      width: 280,
-      height: 60,
-      color: cfg.color
-    });
-  }
-
-  // Read skill files and create child nodes
-  const skillsDir = path.join(VAULT, 'Skills');
-  const dirs = fs.readdirSync(skillsDir, { withFileTypes: true });
-
-  for (const dir of dirs.filter(d => d.isDirectory() && d.name !== 'Gaps')) {
-    const role = DIR_TO_ROLE[dir.name];
-    if (!role) continue;
-
-    const cfg = ROLES[role];
-    const files = fs.readdirSync(path.join(skillsDir, dir.name));
-
-    for (const file of files.filter(f => f.endsWith('.md'))) {
-      const id = `skill-${nodeId}`;
-      const colOffset = (nodeId % 3) * 220 - 220;
-      const rowOffset = Math.floor(nodeId / 3) * 120;
-
-      nodes.push({
-        id,
-        type: 'file',
-        file: `Skills/${dir.name}/${file}`,
-        x: cfg.x + colOffset,
-        y: cfg.y + 120 + rowOffset,
-        width: 200,
-        height: 80
-      });
-
-      edges.push({
-        id: `e-${id}`,
-        fromNode: roleNodes[role],
-        toNode: id
-      });
-
-      nodeId++;
+// Parse simple YAML frontmatter (handles inline arrays and quoted strings)
+function parseFrontmatter(content) {
+  const match = content.match(/^---\n([\s\S]*?)\n---/);
+  if (!match) return {};
+  const fm = {};
+  for (const line of match[1].split('\n')) {
+    const kv = line.match(/^(\w+):\s*(.+)/);
+    if (!kv) continue;
+    const [, key, val] = kv;
+    const arrMatch = val.match(/^\[(.*)\]$/);
+    if (arrMatch) {
+      fm[key] = arrMatch[1].split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
+    } else {
+      fm[key] = val.replace(/^["']|["']$/g, '').trim();
     }
   }
+  return fm;
+}
 
-  // Add gap nodes (if any exist)
-  const gapsDir = path.join(skillsDir, 'Gaps');
-  if (fs.existsSync(gapsDir)) {
-    const gapFiles = fs.readdirSync(gapsDir).filter(f => f.endsWith('.md'));
-    if (gapFiles.length > 0) {
-      const gapHeaderId = 'role-gaps';
-      nodes.push({
-        id: gapHeaderId,
-        type: 'text',
-        text: '## GAPS',
-        x: 800,
-        y: 400,
-        width: 280,
-        height: 60,
-        color: '6'
-      });
+// Extract bullet items from a markdown section by heading
+function parseSection(content, heading) {
+  const regex = new RegExp(`## ${heading}\\n([\\s\\S]*?)(?=\\n##|$)`);
+  const match = content.match(regex);
+  if (!match) return [];
+  return match[1].split('\n')
+    .map(l => l.replace(/^-\s*/, '').trim())
+    .filter(Boolean);
+}
 
-      for (const file of gapFiles) {
-        const id = `gap-${nodeId}`;
-        nodes.push({
-          id,
-          type: 'file',
-          file: `Skills/Gaps/${file}`,
-          x: 800 + (nodeId % 3) * 220 - 220,
-          y: 520 + Math.floor(nodeId / 3) * 120,
-          width: 200,
-          height: 80
-        });
-        edges.push({ id: `e-${id}`, fromNode: gapHeaderId, toNode: id });
-        nodeId++;
+const nodes = [], edges = [];
+const roleNodes = {};
+const skillIndex = {};
+const roleCounters = {};
+
+// Canvas role header nodes
+for (const [role, cfg] of Object.entries(ROLES)) {
+  const id = `role-${role}`;
+  roleNodes[role] = id;
+  roleCounters[role] = 0;
+  nodes.push({ id, type: 'text', text: `## ${role.toUpperCase()}`,
+    x: cfg.x, y: cfg.y, width: 280, height: 60, color: cfg.color });
+}
+
+const skillsRoot = path.join(VAULT, 'Skills');
+
+if (fs.existsSync(skillsRoot)) {
+  for (const dir of fs.readdirSync(skillsRoot, { withFileTypes: true }).filter(d => d.isDirectory())) {
+    const isGapDir = dir.name === 'Gaps';
+
+    for (const file of fs.readdirSync(path.join(skillsRoot, dir.name)).filter(f => f.endsWith('.md'))) {
+      const filePath = `Skills/${dir.name}/${file}`;
+      const content  = fs.readFileSync(path.join(skillsRoot, dir.name, file), 'utf8');
+      const fm       = parseFrontmatter(content);
+      const tags     = Array.isArray(fm.tags) ? fm.tags : (fm.tags ? [fm.tags] : []);
+      const isGap    = isGapDir || tags.includes('skill/gap');
+
+      // Index entry — this is what Claude reads instead of every individual skill file
+      skillIndex[filePath] = {
+        skill:        fm.skill || path.basename(file, '.md'),
+        category:     fm.category || dir.name,
+        proficiency:  fm.proficiency || 'unknown',
+        tags,
+        jd_keywords:  parseSection(content, 'JD keywords this covers'),
+        is_gap:       isGap,
+      };
+
+      // Canvas nodes only for confirmed (non-gap) skills
+      if (!isGap) {
+        const role = (fm.category || dir.name).toLowerCase().replace('-', '');
+        const cfg  = ROLES[role] || ROLES['swe'];
+        const n    = roleCounters[role] ?? 0;
+        roleCounters[role] = n + 1;
+        const id   = `skill-${filePath.replace(/[^a-z0-9]/gi, '-')}`;
+        const colOffset = (n % 3) * 220 - 220;
+        const rowOffset = Math.floor(n / 3) * 120;
+
+        nodes.push({ id, type: 'file', file: filePath,
+          x: cfg.x + colOffset, y: cfg.y + 120 + rowOffset,
+          width: 200, height: 80 });
+
+        if (roleNodes[role]) {
+          edges.push({ id: `e-${id}`, fromNode: roleNodes[role], toNode: id });
+        }
       }
     }
   }
-
-  fs.writeFileSync(CANVAS_PATH, JSON.stringify({ nodes, edges }, null, 2));
-  console.log(`Canvas updated: ${nodes.length} nodes, ${edges.length} edges`);
 }
 
-buildCanvas();
+fs.writeFileSync(CANVAS_PATH, JSON.stringify({ nodes, edges }, null, 2));
+fs.writeFileSync(INDEX_PATH,  JSON.stringify(skillIndex, null, 2));
+
+const confirmed = Object.values(skillIndex).filter(s => !s.is_gap).length;
+const gaps      = Object.values(skillIndex).filter(s => s.is_gap).length;
+console.log(`Canvas updated  — ${nodes.length} nodes, ${edges.length} edges → ${CANVAS_PATH}`);
+console.log(`Index  updated  — ${confirmed} confirmed skills, ${gaps} gaps → ${INDEX_PATH}`);

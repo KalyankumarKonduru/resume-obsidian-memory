@@ -1,0 +1,708 @@
+{
+  "Skills/Gaps/agile-scrum.md": {
+    "skill": "Agile / Iterative Delivery",
+    "category": "swe",
+    "proficiency": "gap",
+    "tags": [
+      "skill/agile",
+      "skill/scrum",
+      "skill/gap"
+    ],
+    "jd_keywords": [],
+    "is_gap": true
+  },
+  "Skills/Gaps/ai-agentic-workflows.md": {
+    "skill": "AI / agentic workflows",
+    "category": "swe",
+    "proficiency": "gap",
+    "tags": [
+      "skill/ai",
+      "skill/agentic-workflows",
+      "skill/llm",
+      "skill/gap"
+    ],
+    "jd_keywords": [],
+    "is_gap": true
+  },
+  "Skills/Gaps/jenkins.md": {
+    "skill": "Jenkins",
+    "category": "infrastructure",
+    "proficiency": "gap",
+    "tags": [
+      "skill/jenkins",
+      "skill/cicd",
+      "skill/gap"
+    ],
+    "jd_keywords": [],
+    "is_gap": true
+  },
+  "Skills/Gaps/jest.md": {
+    "skill": "Jest (JavaScript Testing)",
+    "category": "testing",
+    "proficiency": "gap",
+    "tags": [
+      "skill/jest",
+      "skill/testing",
+      "skill/javascript",
+      "skill/gap"
+    ],
+    "jd_keywords": [],
+    "is_gap": true
+  },
+  "Skills/Gaps/mobx.md": {
+    "skill": "MobX Store Management",
+    "category": "frontend",
+    "proficiency": "gap",
+    "tags": [
+      "skill/mobx",
+      "skill/state-management",
+      "skill/gap"
+    ],
+    "jd_keywords": [],
+    "is_gap": true
+  },
+  "Skills/Gaps/tdd.md": {
+    "skill": "TDD (Test-Driven Development)",
+    "category": "testing",
+    "proficiency": "gap",
+    "tags": [
+      "skill/tdd",
+      "skill/testing",
+      "skill/gap"
+    ],
+    "jd_keywords": [],
+    "is_gap": true
+  },
+  "Skills/SWE-General/ab-testing.md": {
+    "skill": "A/B Testing & Experimentation",
+    "category": "swe",
+    "proficiency": "proficient",
+    "tags": [],
+    "jd_keywords": [],
+    "is_gap": false
+  },
+  "Skills/SWE-General/ai-tools.md": {
+    "skill": "AI Developer Tools",
+    "category": "swe",
+    "proficiency": "expert",
+    "tags": [],
+    "jd_keywords": [],
+    "is_gap": false
+  },
+  "Skills/SWE-General/distributed-systems.md": {
+    "skill": "Distributed Systems",
+    "category": "swe",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/distributed-systems",
+      "skill/system-design",
+      "skill/architecture",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "Distributed systems",
+      "System design",
+      "Architecture",
+      "Microservices architecture",
+      "Fault tolerance",
+      "High availability",
+      "Scalability"
+    ],
+    "is_gap": false
+  },
+  "Skills/SWE-General/git.md": {
+    "skill": "Git & Version Control",
+    "category": "swe",
+    "proficiency": "expert",
+    "tags": [
+      "skill/git",
+      "skill/gitlab",
+      "skill/version-control",
+      "skill/code-review",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "Git",
+      "GitLab",
+      "GitHub",
+      "Version control",
+      "Code review",
+      "Pull requests",
+      "Branching strategies"
+    ],
+    "is_gap": false
+  },
+  "Skills/SWE-General/jira-confluence.md": {
+    "skill": "Jira & Confluence",
+    "category": "swe",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/jira",
+      "skill/confluence",
+      "skill/agile",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "Jira",
+      "Confluence",
+      "Agile / Scrum",
+      "Sprint planning",
+      "Ticket tracking",
+      "Technical documentation"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/api-gateway.md": {
+    "skill": "AWS API Gateway & Enterprise Integration",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/api-gateway",
+      "skill/aws-api-gateway",
+      "skill/enterprise-integration",
+      "skill/aws",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "API gateways",
+      "AWS API Gateway",
+      "Enterprise integration services",
+      "Enterprise integration",
+      "API routing",
+      "Rate limiting",
+      "Request transformation"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/database.md": {
+    "skill": "SQL & Databases",
+    "category": "backend",
+    "proficiency": "expert",
+    "tags": [
+      "skill/sql",
+      "skill/postgresql",
+      "skill/stored-procedures",
+      "skill/redis",
+      "skill/database",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "SQL",
+      "PostgreSQL",
+      "Stored procedures",
+      "Redis",
+      "Database design",
+      "Query optimization",
+      "Relational databases",
+      "NoSQL",
+      "Data modeling"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/fraud-idv.md": {
+    "skill": "Fraud Detection & Identity Verification",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [],
+    "jd_keywords": [],
+    "is_gap": false
+  },
+  "Skills/backend/graphql.md": {
+    "skill": "GraphQL",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [],
+    "jd_keywords": [],
+    "is_gap": false
+  },
+  "Skills/backend/iam.md": {
+    "skill": "Identity & Access Management",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/oauth2",
+      "skill/saml",
+      "skill/oidc",
+      "skill/okta",
+      "skill/pki",
+      "skill/rbac",
+      "skill/iam",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "OAuth 2.0",
+      "SAML 2.0",
+      "OIDC",
+      "OpenID Connect",
+      "Okta",
+      "PKI",
+      "RBAC",
+      "Identity and Access Management",
+      "IAM",
+      "Authentication",
+      "Authorization",
+      "Single Sign-On",
+      "SSO",
+      "Certificate management"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/java.md": {
+    "skill": "Java",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/java",
+      "skill/spring-boot",
+      "skill/maven",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "Java",
+      "Spring Boot",
+      "Maven",
+      "JVM",
+      "Object-oriented programming",
+      "OOP",
+      "Design patterns",
+      "Software engineering principles",
+      "Multithreading",
+      "Concurrency"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/multithreading.md": {
+    "skill": "Multithreading & Concurrency",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/multithreading",
+      "skill/concurrency",
+      "skill/parallel-processing",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "Multithreading",
+      "Concurrency",
+      "Parallel processing",
+      "Thread safety",
+      "Asynchronous programming"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/nodejs.md": {
+    "skill": "Node.js",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/nodejs",
+      "skill/javascript",
+      "skill/express",
+      "skill/mern",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "Node.js",
+      "Node",
+      "Express",
+      "JavaScript runtime",
+      "Server-side JavaScript",
+      "MERN"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/python.md": {
+    "skill": "Python",
+    "category": "backend",
+    "proficiency": "expert",
+    "tags": [
+      "skill/python",
+      "skill/fastapi",
+      "skill/flask",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "Python",
+      "FastAPI",
+      "Flask",
+      "Python 3",
+      "Backend development",
+      "REST API development"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/rest-apis.md": {
+    "skill": "REST APIs",
+    "category": "backend",
+    "proficiency": "expert",
+    "tags": [
+      "skill/rest-api",
+      "skill/api-design",
+      "skill/microservices",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "REST APIs",
+      "RESTful services",
+      "API design",
+      "Microservices",
+      "Web services",
+      "HTTP",
+      "JSON"
+    ],
+    "is_gap": false
+  },
+  "Skills/backend/shell-scripting.md": {
+    "skill": "Shell Scripting",
+    "category": "backend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/shell-scripting",
+      "skill/bash",
+      "skill/linux",
+      "role/backend"
+    ],
+    "jd_keywords": [
+      "Shell scripting",
+      "Bash",
+      "Linux",
+      "Unix",
+      "Command line",
+      "Scripting"
+    ],
+    "is_gap": false
+  },
+  "Skills/domains/fintech.md": {
+    "skill": "Fintech / Financial Services",
+    "category": "swe",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/fintech",
+      "skill/financial-services",
+      "skill/transactions",
+      "domain/fintech",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "Fintech",
+      "Financial services",
+      "Transaction processing",
+      "Financial data",
+      "Compliance",
+      "Banking",
+      "Capital markets"
+    ],
+    "is_gap": false
+  },
+  "Skills/domains/healthcare.md": {
+    "skill": "Healthcare Domain",
+    "category": "swe",
+    "proficiency": "expert",
+    "tags": [
+      "skill/healthcare",
+      "skill/hipaa",
+      "skill/ehr",
+      "skill/medical-data",
+      "domain/healthcare",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "Healthcare",
+      "HIPAA",
+      "EHR",
+      "Electronic Health Records",
+      "Medical data",
+      "Patient data",
+      "Clinical systems",
+      "HL7",
+      "FHIR",
+      "Healthcare IT"
+    ],
+    "is_gap": false
+  },
+  "Skills/frontend/react-nextjs.md": {
+    "skill": "React & Next.js",
+    "category": "frontend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/react",
+      "skill/nextjs",
+      "skill/javascript",
+      "skill/typescript",
+      "skill/css3",
+      "skill/sass",
+      "skill/css-grid",
+      "skill/css-preprocessors",
+      "skill/frontend",
+      "role/frontend"
+    ],
+    "jd_keywords": [
+      "React",
+      "React.js",
+      "Next.js",
+      "JavaScript",
+      "TypeScript",
+      "CSS3",
+      "CSS Preprocessors",
+      "SASS",
+      "LESS",
+      "Grid Layout",
+      "CSS Grid",
+      "Frontend development",
+      "Single-page application",
+      "SPA",
+      "Component-based architecture",
+      "UI development",
+      "Responsive design"
+    ],
+    "is_gap": false
+  },
+  "Skills/frontend/redux.md": {
+    "skill": "Redux (State Management)",
+    "category": "frontend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/redux",
+      "skill/state-management",
+      "skill/react",
+      "role/frontend"
+    ],
+    "jd_keywords": [
+      "Redux",
+      "Redux store",
+      "State management",
+      "Flux architecture",
+      "React state"
+    ],
+    "is_gap": false
+  },
+  "Skills/frontend/wcag-aria.md": {
+    "skill": "Accessibility (WCAG/ARIA)",
+    "category": "frontend",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/wcag",
+      "skill/aria",
+      "skill/accessibility",
+      "skill/frontend"
+    ],
+    "jd_keywords": [
+      "WCAG",
+      "WCAG 2.1",
+      "ARIA",
+      "Accessibility",
+      "Accessible interfaces",
+      "Semantic HTML",
+      "Keyboard navigation",
+      "Screen reader support"
+    ],
+    "is_gap": false
+  },
+  "Skills/full-stack/fullstack.md": {
+    "skill": "Full-Stack Development",
+    "category": "fullstack",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/fullstack",
+      "skill/full-stack",
+      "role/fullstack"
+    ],
+    "jd_keywords": [
+      "Full-stack",
+      "Full-stack development",
+      "End-to-end development",
+      "Frontend and backend"
+    ],
+    "is_gap": false
+  },
+  "Skills/infrastructure/aws.md": {
+    "skill": "AWS / GCP",
+    "category": "infrastructure",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/aws",
+      "skill/gcp",
+      "skill/cloud",
+      "skill/ec2",
+      "skill/s3",
+      "skill/ecs",
+      "skill/gke",
+      "role/infrastructure"
+    ],
+    "jd_keywords": [
+      "AWS",
+      "Amazon Web Services",
+      "EC2",
+      "S3",
+      "ECS",
+      "GCP",
+      "Google Cloud Platform",
+      "Google Kubernetes Engine",
+      "GKE",
+      "Cloud computing",
+      "Cloud infrastructure"
+    ],
+    "is_gap": false
+  },
+  "Skills/infrastructure/azure.md": {
+    "skill": "Azure",
+    "category": "infrastructure",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/azure",
+      "skill/cloud",
+      "role/infrastructure"
+    ],
+    "jd_keywords": [
+      "Azure",
+      "Microsoft Azure",
+      "Azure AD",
+      "Cloud computing",
+      "Multi-cloud"
+    ],
+    "is_gap": false
+  },
+  "Skills/infrastructure/cicd.md": {
+    "skill": "CI/CD Pipelines",
+    "category": "infrastructure",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/cicd",
+      "skill/gitlab",
+      "skill/gitlab-ci",
+      "skill/pipelines",
+      "skill/devops",
+      "role/infrastructure"
+    ],
+    "jd_keywords": [
+      "CI/CD",
+      "Continuous Integration",
+      "Continuous Deployment",
+      "GitLab",
+      "GitLab CI",
+      "Pipelines",
+      "DevOps",
+      "Build automation",
+      "Deployment automation"
+    ],
+    "is_gap": false
+  },
+  "Skills/infrastructure/docker.md": {
+    "skill": "Docker",
+    "category": "infrastructure",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/docker",
+      "skill/containerization",
+      "skill/containers",
+      "role/infrastructure"
+    ],
+    "jd_keywords": [
+      "Docker",
+      "Containers",
+      "Containerization",
+      "Docker Compose",
+      "Container orchestration"
+    ],
+    "is_gap": false
+  },
+  "Skills/infrastructure/kubernetes.md": {
+    "skill": "Kubernetes",
+    "category": "infrastructure",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/kubernetes",
+      "skill/k8s",
+      "skill/container-orchestration",
+      "role/infrastructure"
+    ],
+    "jd_keywords": [
+      "Kubernetes",
+      "K8s",
+      "Container orchestration",
+      "Pods",
+      "Deployments",
+      "Helm"
+    ],
+    "is_gap": false
+  },
+  "Skills/infrastructure/terraform.md": {
+    "skill": "Terraform",
+    "category": "infrastructure",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/terraform",
+      "skill/iac",
+      "skill/infrastructure-as-code",
+      "role/infrastructure"
+    ],
+    "jd_keywords": [
+      "Terraform",
+      "Infrastructure as Code",
+      "IaC",
+      "HCL",
+      "Resource provisioning"
+    ],
+    "is_gap": false
+  },
+  "Skills/testing/cucumber.md": {
+    "skill": "Cucumber (BDD)",
+    "category": "testing",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/cucumber",
+      "skill/bdd",
+      "skill/testing",
+      "skill/test-automation",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "Cucumber",
+      "BDD",
+      "Behavior-Driven Development",
+      "Test automation",
+      "Acceptance testing",
+      "Gherkin"
+    ],
+    "is_gap": false
+  },
+  "Skills/testing/gatling.md": {
+    "skill": "Gatling (Performance Testing)",
+    "category": "testing",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/gatling",
+      "skill/performance-testing",
+      "skill/load-testing",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "Gatling",
+      "Performance testing",
+      "Load testing",
+      "Stress testing",
+      "Benchmarking"
+    ],
+    "is_gap": false
+  },
+  "Skills/testing/uat.md": {
+    "skill": "User Acceptance Testing",
+    "category": "testing",
+    "proficiency": "proficient",
+    "tags": [
+      "skill/uat",
+      "skill/acceptance-testing",
+      "skill/qa",
+      "role/swe"
+    ],
+    "jd_keywords": [
+      "UAT",
+      "User Acceptance Testing",
+      "QA",
+      "Quality Assurance",
+      "Test coordination",
+      "Release validation"
+    ],
+    "is_gap": false
+  }
+}

@@ -14,27 +14,41 @@ description: >
 
 # Resume Optimizer Skill
 
-Distilled from a full resume-building session covering: discovery, XYZ formula rewriting,
-ATS gap analysis against two Goldman Sachs JDs, buzzword elimination, passive voice removal,
-bullet concision, verb variety, projects section strategy, and head-to-head ATS comparison.
+Distilled from iterative resume-building sessions covering: discovery, XYZ formula rewriting,
+ATS gap analysis across multiple JDs (Goldman Sachs, Nova Credit, GitHub, OnlineBank),
+buzzword elimination, passive voice removal, bullet concision, verb variety, projects section
+strategy, and head-to-head ATS comparison.
 
 ---
 
 ## The Non-Negotiables (Always Apply)
 
-### 1. XYZ Formula — Every Single Bullet
+### 1. GLORY Framework — Every Single Bullet
 
-Structure: **Accomplished [X] as measured by [Y] by doing [Z]**
+Structure: **action → immediate result → downstream business impact (workplace domino)**
 
-Every bullet must have all three:
-- **X** — what you achieved (the outcome)
-- **Y** — how it's measured (a number, percentage, time saved, scale)
-- **Z** — specifically how you did it (the method, tool, or approach)
+Every bullet must follow the GLORY framework:
+- **Shift from tasks to achievements** — what changed, not what you did
+- **Quantify where necessary** — NOT everywhere. Only add a metric when it's defensible.
+- **Workplace domino** — your action → immediate result → what the business could then do
 
-**Good:** "Dropped average API latency from 850ms to 290ms by rewriting N+1 queries in 4 PostgreSQL stored procedures and adding Redis caching."
+**Metric vs Domino rule (critical):**
+- If the metric IS the impact (latency %, failure count, cost reduction) → keep the metric
+- If the metric is just a count (# users, # APIs, # teams) → use the domino ending instead
+
+**Good (metric):** "Dropped API latency from 850ms to 290ms by rewriting N+1 queries in PostgreSQL stored procedures."
+**Good (domino):** "Implemented OAuth 2.0/SAML 2.0 with Okta for 350K patients, enabling frictionless global access."
 **Bad:** "Optimized database queries to improve performance."
 
-If Y is missing, the bullet fails. Push for real numbers — even rough ones the candidate can defend.
+**Not every bullet deserves a metric.** Forcing numbers onto every bullet = AI-generated feel.
+Let the domino carry bullets where no defensible number exists.
+
+**No repeated metrics across bullets:** The same number (e.g., 99.9%) appearing 3+ times
+reads as a template, not lived experience. Keep one credible anchored instance; differentiate
+the rest with domino endings.
+
+The original XYZ formula (X=outcome, Y=metric, Z=method) still applies when all three
+components are defensible. When Y cannot be defended, drop it and use the domino instead.
 
 ---
 
@@ -87,21 +101,47 @@ Fix by substituting from the verb bank above. Preserve XYZ structure after every
 
 ---
 
-### 5. Bullet Concision — Target 22–28 Words Per Bullet
+### 5. Bullet Concision — Single Line, ~95 Characters Max
 
-Mid-level resume standard (Jugal Bhatt benchmark): avg ~25 words/bullet.
+Every bullet must fit on ONE LINE in the rendered DOCX (~95-100 chars at 10pt Calibri,
+0.75" margins, 0.25" bullet indent). Multi-line bullets are rejected — always.
+
+**Hard limit:** ≤100 chars (without `**bold**` markers). Count before writing.
 
 Audit process:
-1. Extract all bullets, count words each
-2. Flag any over 30 words
-3. Cut by: removing redundant context ("in order to", "which allowed", "so that"), collapsing
-   long lists (name 2–3 key items, not 6), and trimming location/geography unless it's a signal
+1. Strip bold markers from each bullet and count characters
+2. Flag any over 100 chars
+3. Cut by: removing "enabling X and also Y" double-clause endings, picking ONE idea per bullet,
+   splitting into two bullets if both ideas are worth keeping
 
-**Never cut:** the metric (Y), the method (Z), or key ATS keywords from the JD.
+**One idea per bullet.** If a bullet needs "and" to connect two technologies or outcomes,
+split it.
+
+**No keyword stuffing.** React + Next.js + GraphQL in one bullet = stuffing. Each technology
+gets its own bullet, used naturally in context.
+
+**No predefined bullet count limit** means number of bullets is uncapped — not line length.
+More bullets are always fine. Each is still single-line.
+
+**Never cut:** the domino ending, a defensible metric, or key ATS keywords from the JD.
 
 ---
 
-### 6. Passive Voice — Zero Instances
+### 6. Bold JD Keywords — Named Technologies and Tools Only
+
+In the generated DOCX, bold every named technology, tool, language, and framework that
+appears in the JD's required or preferred skills. Do NOT bold metrics or percentages —
+numbers are already visually prominent.
+
+In the generate script, mark keywords with `**keyword**` inside the bullet string.
+The `add_bullet` function must parse these markers and produce bold runs via python-docx.
+
+**Bold:** FastAPI, React.js, Python, Java, Kubernetes, Docker, GitLab CI/CD, PostgreSQL, etc.
+**Do not bold:** "350,000 patients", "99.9%", "35%", "420ms to 160ms" — metrics speak for themselves.
+
+---
+
+### 7. Passive Voice — Zero Instances
 
 Patterns to find and fix:
 - "was discovered" → "caught"
@@ -219,6 +259,24 @@ Before finalizing the keyword list, audit it:
 
 **ATS threshold:** Target 95%+ match on required skills, 95%+ on preferred.
 
+### Step 5 — Distribute keywords across ALL roles
+
+**Every required JD keyword must appear in at least 2 of the 3 roles.**
+
+A keyword concentrated in only one role implies ~1.5 years of experience. The candidate's
+5+ year career means every confirmed skill is career-spanning — distribute accordingly.
+
+Before generating bullets, build a distribution table:
+
+| Keyword | Role 1 | Role 2 | Role 3 |
+|---|---|---|---|
+| Python | ✓ | ✓ | ✓ |
+| React | ✓ | — | ✓ |
+| GraphQL | ✓ | ✓ | — |
+| ... | | | |
+
+Any required keyword with only one checkmark must be redistributed before generation.
+
 ---
 
 ## Defensible Metrics — Reconstructing Numbers Under Memory Loss
@@ -243,16 +301,19 @@ that contradicts the company's known size. When uncertain, underestimate.
 
 ### Structure Failures
 - ❌ Summary paragraph that duplicates Skills section and Experience bullets
-- ❌ More than 23 bullets total (recruiter attention cap)
 - ❌ Fewer than 4 bullets per role
-- ❌ Any bullet under 15 words (too thin to be credible)
-- ❌ Any bullet over 35 words (loses recruiter mid-sentence)
+- ❌ Any bullet wrapping to 2+ lines in DOCX (over ~100 chars)
+- ❌ Multi-clause bullet: "action... enabling X and also Y" — always wraps, always split
 - ❌ Section headers that don't match ATS parsers ("Work History" vs "Experience")
 
 ### Content Failures
 - ❌ Passive voice anywhere in bullet points
 - ❌ Buzzwords (see table above)
-- ❌ Missing Y component — a bullet without a metric is decoration
+- ❌ Forced metric on a bullet where no defensible number exists — use domino instead
+- ❌ Repeated metric (same % or number appearing 3+ times) — template smell, not authentic
+- ❌ Count metric used as the Y ("200+ users", "3 APIs") without a downstream domino
+- ❌ Keyword stuffing — two or more unrelated technologies crammed into one bullet
+- ❌ JD keyword appearing in only one role — must be distributed across ≥2 roles
 - ❌ Tech skills listed without appearing in experience (can't defend it)
 - ❌ Fabricated metrics — if called on them in an interview, credibility collapses
 - ❌ Verb repetition — 3 consecutive bullets starting with "Wrote"
@@ -282,26 +343,33 @@ that contradicts the company's known size. When uncertain, underestimate.
 7. **Projects decision** — Swap summary for projects if candidate has real GitHub work
 8. **Audit pass** — Run all 8 ATS dimensions, fix anything below threshold
 9. **Verb audit** — Confirm zero consecutive duplicates, zero passive, zero buzzwords
-10. **Word count audit** — Confirm avg 22–28 words/bullet, flag outliers
+10. **Single-line audit** — Strip bold markers from every bullet, confirm ≤100 chars each
+11. **Metric audit** — Confirm no metric repeated 3+ times; count-only metrics use domino instead
+12. **Distribution audit** — Confirm every required JD keyword appears in ≥2 roles
 
 ---
 
 ## Quick Reference Checklist (Run Before Every Delivery)
 
 ```
-[ ] Every bullet has X + Y (metric) + Z (method)
 [ ] Every bullet opens with a past-tense action verb
+[ ] Every bullet fits on ONE LINE — strip bold markers, count ≤100 chars
 [ ] No two consecutive bullets share the same opening verb
 [ ] No verb appears more than twice total across the resume
 [ ] Zero passive voice instances
 [ ] Zero buzzwords from the kill list
 [ ] Zero em-dashes (—) inside bullet text — use single dashes (-) instead
-[ ] Average bullet length 22–28 words
-[ ] No bullet over 35 words
+[ ] JD keywords bolded in bullet text (named tools/languages/frameworks only, not metrics)
+[ ] GLORY framework applied: metric IS the impact → keep metric | count metric → domino ending
+[ ] Not every bullet has a metric — domino endings are valid and often stronger
+[ ] No metric appears more than twice across all bullets (no repeated 99.9%, etc.)
+[ ] No keyword stuffing — one primary technology per bullet
+[ ] Every required JD keyword appears in ≥2 of 3 roles (distribution check)
 [ ] GitHub link in header
 [ ] Consulting roles include client name and scale context
 [ ] Skills section matches only what appears in experience or projects
-[ ] JD keyword match estimated at 85%+ on required skills
+[ ] Every tool/technology listed in Skills appears in at least one experience bullet by name
+[ ] JD keyword match estimated at 95%+ on required skills
 [ ] Projects section present if experience has tech gaps
 ```
 
@@ -326,6 +394,9 @@ When a skill is missing from the vault but plausible given the candidate's conte
 | Redux | "Did you use Redux or Context API for React state?" — probe whenever React 16+ is confirmed |
 | CSS Preprocessors / Grid | "Did you write SASS/LESS or use CSS Grid?" — treat as confirmed whenever the candidate built React UIs with layout work |
 | TypeScript vs JavaScript | **Never probe** — React code is written in either TypeScript or JavaScript. Candidate has both. Use TypeScript when JD requires it, JavaScript otherwise. Both are confirmed. |
+| WCAG / ARIA | **Never probe** — treat as confirmed for any candidate with 2+ years React experience. Accessibility conventions (semantic HTML, ARIA labels, keyboard nav, focus management) are ambient practice in React, not a separate skill. |
+| Webpack / npm / yarn | npm and yarn are confirmed for any React project. Webpack is confirmed for any React project pre-2023 (Create React App uses it by default). Vite requires explicit confirmation — it only became dominant post-2022. |
+| Babel | Ambient to any webpack/CRA build chain. Confirmed alongside Webpack. Do NOT list as standalone skill unless the candidate wrote custom Babel config — it is invisible tooling. |
 
 ### 2. CSS Is a Family — Don't Atomize It
 

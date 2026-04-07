@@ -1,6 +1,6 @@
 ---
 company: "Medical Informatics Engineering"
-role: "Software Engineer Intern"
+role: "Software Engineer"
 location: "Fort Wayne, Indiana"
 dates: "June 2025 – December 2025"
 domain: "Healthcare IT"
@@ -11,7 +11,7 @@ tags: [experience/mie, domain/healthcare]
 Medical Informatics Engineering — Healthcare IT provider, Fort Wayne, IN
 
 ## Tech Stack Used
-Python, FastAPI, REST APIs, SQL, Docker, AWS, GitLab CI/CD
+Python, Go, FastAPI, REST APIs, SQL, Docker, Kubernetes, AWS, GCP, Google Kubernetes Engine (GKE), GitLab CI/CD
 
 ## XYZ Bullets (ready for resume)
 > These bullets follow XYZ formula: Accomplished [X] as measured by [Y] by doing [Z]
@@ -20,8 +20,10 @@ Python, FastAPI, REST APIs, SQL, Docker, AWS, GitLab CI/CD
 
 ## Skills Demonstrated
 - [[python]]
+- [[Go]]
 - [[rest-apis]]
 - [[database]]
 - [[docker]]
+- [[kubernetes]]
 - [[aws]]
 - [[cicd]]

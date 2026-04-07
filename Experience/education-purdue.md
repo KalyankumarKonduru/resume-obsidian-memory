@@ -3,7 +3,7 @@ institution: "Purdue University"
 degree: "Master of Science in Computer Science"
 graduation: "2025"
 gpa: 3.8
-location: "West Lafayette, Indiana"
+location: "Fort Wayne, Indiana"
 tags: [education/purdue, prestige/university]
 ---
 

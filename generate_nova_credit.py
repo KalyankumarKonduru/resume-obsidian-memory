@@ -19,6 +19,35 @@ def set_font(run, name="Calibri", size=11, bold=False):
     run.font.size = Pt(size)
     run.bold = bold
 
+def add_hyperlink(paragraph, text, url):
+    """Embed a clickable hyperlink run into an existing paragraph."""
+    part = paragraph.part
+    r_id = part.relate_to(
+        url,
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        is_external=True,
+    )
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+    new_run = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    rFonts = OxmlElement("w:rFonts")
+    rFonts.set(qn("w:ascii"), "Calibri")
+    rFonts.set(qn("w:hAnsi"), "Calibri")
+    rPr.append(rFonts)
+    sz = OxmlElement("w:sz")
+    sz.set(qn("w:val"), "20")  # 10pt = 20 half-points
+    rPr.append(sz)
+    szCs = OxmlElement("w:szCs")
+    szCs.set(qn("w:val"), "20")
+    rPr.append(szCs)
+    new_run.append(rPr)
+    t = OxmlElement("w:t")
+    t.text = text
+    t.set(qn("xml:space"), "preserve")
+    new_run.append(t)
+    hyperlink.append(new_run)
+    paragraph._p.append(hyperlink)
 
 def add_horizontal_rule(doc):
     p = doc.add_paragraph()
@@ -50,7 +79,7 @@ def add_bullet(doc, text, indent=0.25):
     p.paragraph_format.space_before = Pt(0)
     p.paragraph_format.space_after = Pt(1)
     run = p.add_run(text)
-    set_font(run, size=10.5)
+    set_font(run, size=10)
 
 
 def add_role_header(doc, company, role, dates, client=None):
@@ -58,9 +87,9 @@ def add_role_header(doc, company, role, dates, client=None):
     p.paragraph_format.space_before = Pt(4)
     p.paragraph_format.space_after = Pt(1)
     r1 = p.add_run(company)
-    set_font(r1, size=11, bold=True)
+    set_font(r1, size=10, bold=True)
     r2 = p.add_run(f"  |  {role}")
-    set_font(r2, size=11)
+    set_font(r2, size=10)
     r3 = p.add_run(f"  |  {dates}")
     set_font(r3, size=10, bold=False)
     r3.font.color.rgb = RGBColor(0x44, 0x44, 0x44)
@@ -94,11 +123,12 @@ def build():
     contact_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     contact_p.paragraph_format.space_before = Pt(0)
     contact_p.paragraph_format.space_after = Pt(4)
-    cr = contact_p.add_run(
-        "kkalyankumar.dev@gmail.com  |  510-948-7177  |  "
-        "linkedin.com/in/kalyankumarraju  |  Fort Wayne, IN"
-    )
-    set_font(cr, size=10)
+    add_hyperlink(contact_p, "kkalyankumar.dev@gmail.com", "mailto:kkalyankumar.dev@gmail.com")
+    r = contact_p.add_run("  |  510-948-7177  |  ")
+    set_font(r, size=10)
+    add_hyperlink(contact_p, "linkedin.com/in/kalyankumarraju", "https://www.linkedin.com/in/kalyankumarraju/")
+    r = contact_p.add_run("  |  Fort Wayne, IN")
+    set_font(r, size=10)
 
     # ── Skills ────────────────────────────────────────────────────────────────
     add_section_header(doc, "Skills")
@@ -125,9 +155,9 @@ def build():
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(1)
         rl = p.add_run(f"{label}  ")
-        set_font(rl, size=10.5, bold=True)
+        set_font(rl, size=10, bold=True)
         rv = p.add_run(value)
-        set_font(rv, size=10.5)
+        set_font(rv, size=10)
 
     # ── Experience ────────────────────────────────────────────────────────────
     add_section_header(doc, "Experience")
@@ -137,8 +167,8 @@ def build():
     add_role_header(
         doc,
         "Medical Informatics Engineering",
-        "Software Engineer Intern",
-        "Jun 2025 – Dec 2025",
+        "Software Engineer",
+        "Jun 2025 - Dec 2025",
     )
     mie_bullets = [
         # B1 — web application + API + performance | Verb: Built
@@ -171,8 +201,8 @@ def build():
         doc,
         "Accenture",
         "Software Engineer",
-        "Jan 2022 – Dec 2023",
-        client="Client: Fresenius Medical Care — $20B revenue, 350,000 patients, 40 countries",
+        "Feb 2021 - Dec 2023",
+        client="Client: Fresenius Medical Care - $20B revenue, 350,000 patients, 40 countries",
     )
     se_bullets = [
         # B5 — enterprise APIs + PostgreSQL data modeling + scale | Verb: Engineered
@@ -215,7 +245,7 @@ def build():
         doc,
         "Accenture",
         "Associate Software Engineer",
-        "May 2019 – Dec 2021",
+        "May 2019 - Dec 2020",
     )
     ase_bullets = [
         # B11 — TypeScript + React + Redux + Node.js + dashboards | Verb: Shipped
@@ -252,9 +282,9 @@ def build():
     edu_p.paragraph_format.space_before = Pt(2)
     edu_p.paragraph_format.space_after = Pt(0)
     r1 = edu_p.add_run("Purdue University")
-    set_font(r1, size=11, bold=True)
+    set_font(r1, size=10, bold=True)
     r2 = edu_p.add_run("  |  Master of Science, Computer Science  |  GPA 3.8  |  2025")
-    set_font(r2, size=10.5)
+    set_font(r2, size=10)
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     doc.save(OUTPUT_PATH)
